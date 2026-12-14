@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JARVIS Tool Package Manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "entry", "storageTarget"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "logo": { "type": "string", "description": "Relative path or URL to app-style SVG/PNG icon" },
+    "sizeBytes": { "type": "integer", "minimum": 0 },
+    "storageTarget": { "type": "string", "enum": ["google_drive"] },
+    "entry": { "type": "string", "description": "Relative path to runtime JS/WASM module" },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "path"],
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "releaseAssetUrl": { "type": "string" },
+          "sizeBytes": { "type": "integer" },
+          "mimeType": { "type": "string" }
+        }
+      }
+    },
+    "aiDeclaration": {
+      "type": "object",
+      "description": "Gemini function declaration schema so JARVIS AI can execute the tool"
+    }
+  }
+}

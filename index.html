@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS · Private Tool Server</title>
+<style>
+  :root{--bg:#02060d;--card:#061726;--line:rgba(25,200,255,.26);--cy:#19c8ff;--tx:#d8f6ff;--mut:#7aa6bd;--ok:#4ef0a8}
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;background:radial-gradient(circle at 50% 18%,#072940 0,#02060d 72%);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 16px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:860px;display:flex;flex-direction:column;gap:18px}
+  .hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(155deg,rgba(12,40,62,.92),rgba(4,14,24,.96))}
+  .brand{display:flex;align-items:center;gap:14px}
+  .ico{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(25,200,255,.12);display:grid;place-items:center;color:var(--cy)}
+  h1{font-size:18px;letter-spacing:.08em;color:#eefbff}
+  .sub{font-size:12.5px;color:var(--mut);margin-top:3px}
+  .pill{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;border:1px solid rgba(78,240,168,.35);background:rgba(78,240,168,.12);color:var(--ok);white-space:nowrap}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .stat{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+  .stat b{display:block;font-size:11px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+  .stat span{display:block;font-size:16px;font-weight:700;margin-top:6px;color:#eefbff}
+  .panel{padding:28px 20px;border-radius:18px;border:1px dashed rgba(25,200,255,.32);background:rgba(6,22,36,.72);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .panel h2{font-size:16px;letter-spacing:.06em;color:#dff7ff}
+  .panel p{font-size:13.5px;color:var(--mut);max-width:480px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;width:100%}
+  .card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left}
+  .logo{width:46px;height:46px;border-radius:12px;background:rgba(25,200,255,.12);border:1px solid var(--line);display:grid;place-items:center;color:var(--cy);flex:0 0 auto}
+  .meta{flex:1;min-width:0}
+  .meta b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+  .btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(25,200,255,.14);color:var(--cy);font-size:12px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div class="brand">
+      <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 22V12M21 7l-9 5M3 7l9 5"/></svg></div>
+      <div>
+        <h1>JARVIS TOOL SERVER</h1>
+        <div class="sub">Private Repository · Direct Google Drive Tool Delivery</div>
+      </div>
+    </div>
+    <span class="pill">PRIVATE · ONLINE</span>
+  </header>
+  <section class="stats">
+    <div class="stat"><b>Visibility</b><span>Private (Owner &amp; AI Only)</span></div>
+    <div class="stat"><b>Download Target</b><span>JARVIS STORAGE / Tools</span></div>
+    <div class="stat"><b>Installed Tools</b><span id="cnt">0 Tools (Empty)</span></div>
+  </section>
+  <section class="panel" id="emptyState">
+    <h2>NO TOOLS PUBLISHED YET</h2>
+    <p>This private tool server is online and ready. Tools you add to <code>registry.json</code> and <code>tools/</code> will appear here with app icons and download directly into your Google Drive without using phone storage.</p>
+  </section>
+  <section class="grid" id="grid"></section>
+</div>
+<script>
+fetch('./registry.json').then(r=>r.json()).then(d=>{
+  const list=Array.isArray(d.tools)?d.tools:[];
+  document.getElementById('cnt').textContent=list.length?`${list.length} Tools Ready`:'0 Tools (Empty)';
+  if(!list.length) return;
+  document.getElementById('emptyState').style.display='none';
+  document.getElementById('grid').innerHTML=list.map(t=>`<div class="card"><div class="logo">${t.name?.slice(0,2)||'TL'}</div><div class="meta"><b>${t.name||t.id}</b><small>${t.version||'1.0'} · Google Drive</small></div><span class="btn">READY</span></div>`).join('');
+}).catch(()=>{});
+</script>
+</body>
+</html>

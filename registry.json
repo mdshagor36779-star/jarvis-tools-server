@@ -1,0 +1,11 @@
+{
+  "server": "JARVIS PRIVATE TOOL SERVER",
+  "owner": "mdshagor36779-star",
+  "repo": "mdshagor36779-star/jarvis-tools-server",
+  "visibility": "private",
+  "storageTarget": "google_drive",
+  "storageFolder": "JARVIS STORAGE/Tools",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14T19:45:00+06:00",
+  "tools": []
+}
