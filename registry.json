@@ -61,6 +61,12 @@
           "path": "tools/game-build-skill/UPSTREAM-NOTICE",
           "rawUrl": "https://raw.githubusercontent.com/mdshagor36779-star/jarvis-tools-server/main/tools/game-build-skill/UPSTREAM-NOTICE",
           "mimeType": "text/plain"
+        },
+        {
+          "name": "skills-bundle.json",
+          "path": "tools/game-build-skill/skills-bundle.json",
+          "rawUrl": "https://raw.githubusercontent.com/mdshagor36779-star/jarvis-tools-server/main/tools/game-build-skill/skills-bundle.json",
+          "mimeType": "application/json"
         }
       ],
       "aiDeclaration": {
