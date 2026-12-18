@@ -1,12 +1,13 @@
 # JARVIS Public Tool Server
 
-> **Public Server (`mdshagor36779-star/jarvis-tools-server`)** — anyone can read the catalog and download tools. A GitHub token is optional (it only raises the API rate limit). Tools download directly into the user's Google Drive at `JARVIS STORAGE/Tools/<tool-id>/`.
+Public catalog for JARVIS tools/skills. Anyone can read the catalog; a GitHub token is optional (only raises API rate limit).
 
-## Architecture
-- **Catalog (`registry.json`)**: Public list of tools, app-style logos, download links and Gemini AI schemas.
-- **Tool Files (`tools/<tool-id>/`)**: Runtime scripts, manifests, icons and skill bundles. Large bundles are attached to public GitHub Releases.
-- **Download Storage Target**: Tools and heavy weights download directly to **Google Drive (`JARVIS STORAGE/Tools/<tool-id>/`)** so mobile phone storage stays free.
-- **In-App Access**: Open the **TOOLS** panel from the JARVIS AI top bar. The public catalog syncs without a token; optionally add a GitHub Fine-Grained Token in **ACCESS** for a higher rate limit.
+## How it works
+- `registry.json` = store catalog (tool cards shown in JARVIS app TOOLS panel).
+- `tools/<tool-id>/` = one tool folder (manifest, icon, small files).
+- Large bundle = GitHub Release asset per tool tag.
+- JARVIS app syncs catalog on open, so **new tools appear without app update**.
+- Install saves only that tool to Google Drive: `JARVIS STORAGE/Tools/<tool-id>/`.
 
-## Published tools
-- **`fast-game-tool` v1.0.0** — 83 game-development agent skills (router + Game Loop + Godot/Unity/Unreal/Bevy/Phaser/three.js/Roblox and more), built from [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (Apache-2.0). The full bundle is a public release asset; the router skill and manifest are in this repo.
+## Published tool
+- **Game Build Skill** (`game-build-skill`, v1.0.0) — 83 game-development skills + router (Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox, etc.). Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0).
